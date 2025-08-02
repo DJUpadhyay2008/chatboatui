@@ -1,54 +1,30 @@
-// src/ChatInput.tsx
 import React, { useState } from "react";
+import "./ChatInput.css";
 
-type Props = {
-    onSend: (message: string) => void;
-};
-
-const ChatInput: React.FC<Props> = ({ onSend }) => {
+const ChatInput = ({ onSend }) => {
     const [message, setMessage] = useState("");
 
     const handleSend = () => {
-        if (message.trim()) {
+        if (message.trim() !== "") {
             onSend(message);
             setMessage("");
         }
     };
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const handleKeyPress = (e) => {
         if (e.key === "Enter") handleSend();
     };
 
     return (
-        <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
+        <div className="chat-input-container">
             <input
                 type="text"
-                value={message}
                 placeholder="Type your message..."
+                value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                onKeyDown={handleKeyDown}
-                style={{
-                    flex: 1,
-                    padding: "10px",
-                    fontSize: "16px",
-                    borderRadius: "8px",
-                    border: "1px solid #ccc",
-                }}
+                onKeyPress={handleKeyPress}
             />
-            <button
-                onClick={handleSend}
-                style={{
-                    padding: "10px 16px",
-                    fontSize: "16px",
-                    backgroundColor: "#007bff",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: "8px",
-                    cursor: "pointer",
-                }}
-            >
-                Send
-            </button>
+            <button onClick={handleSend}>Send</button>
         </div>
     );
 };
